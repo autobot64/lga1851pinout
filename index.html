@@ -1,0 +1,342 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LGA1851 Pin Explorer — organized group highlighting</title><style>
+:root{color-scheme:dark;--bg:#0b1320;--panel:#111e2e;--line:#2b4158;--muted:#9fb5ce;--txt:#eaf1f9;--accent:#78baff}*{box-sizing:border-box}body{background:var(--bg);color:var(--txt);margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:13px}header{padding:15px 22px;border-bottom:1px solid var(--line);background:#101d2c;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:19px;letter-spacing:.2px;margin:0 0 3px}h2{font-size:15px;margin:18px 0 9px}.muted{color:var(--muted)}.small{font-size:11px;line-height:1.5}main{display:grid;grid-template-columns:minmax(440px,1fr) 318px;min-height:calc(100vh - 65px)}.work{padding:13px;min-width:0}.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}button,input,select,textarea{font:inherit;border:1px solid #3c5672;border-radius:7px;background:#1b3047;color:#eaf3fe;padding:8px 10px}button{cursor:pointer;white-space:nowrap}button:hover{background:#2b4b68}button.selected{background:#22557e;border-color:#81bced}select{max-width:100%}.view{height: min(75vh,820px);min-height:495px;position:relative;border:1px solid #314d6a;border-radius:11px;overflow:hidden;background:radial-gradient(circle at 50% 49%,#1c344c,#081420);touch-action:none}.view canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}.overlay{position:absolute;pointer-events:none;color:#cce1f6;background:#0c1b2ce0;border:1px solid #3b536c;border-radius:6px;padding:6px 8px;font-size:11px}.top{top:11px;left:11px}.bottom{bottom:11px;right:11px}.note{font-size:12px;line-height:1.5;margin:11px 0;padding:10px;background:#302a22;border-left:3px solid #d7a45c;border-radius:4px}.status{font-size:11px;color:#b1d4ee;min-height:19px}.side{padding:18px;background:#111d2c;border-left:1px solid var(--line);min-width:0;overflow:auto}.card{border:1px solid #385570;background:#17293d;padding:12px;border-radius:10px;line-height:1.75;min-height:135px;overflow-wrap:anywhere}.pin{font-size:26px;font-weight:750;margin:4px 0}.legend{display:grid;grid-template-columns:1fr;gap:5px;font-size:11px}.legend .leg{padding:5px;border:1px solid #263f55;border-radius:5px}.legend .leg:hover{border-color:#4a728c}.leg{display:flex;gap:7px;align-items:center}.swatch{width:17px;height:17px;border:1px solid #e5eaf255;flex:0 0 17px;border-radius:3px}.mark{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.mark button{font-size:11px;padding:7px}.quickkey{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 10px;padding:7px 8px;background:#10253a;border:1px solid #31516d;border-radius:7px;font-size:11px}.quickkey span{display:inline-flex;align-items:center;gap:5px}.quickkey i{display:inline-block;width:12px;height:12px;border-radius:2px;border:1px solid #d8e3eb50}.field{display:flex;gap:6px;margin-top:7px}.field input,.field select{flex:1;min-width:0}.highlightlist{margin-top:8px;max-height:140px;overflow:auto;font-size:11px;line-height:1.45;border:1px solid #284661;background:#102338;border-radius:7px;padding:8px}.highlightlist a{cursor:pointer;text-decoration:none}.hint{font-size:11px;color:#abc0d5;margin-top:7px}textarea{width:100%;min-height:67px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:11px;margin-top:6px}input[type=file]{max-width:100%;font-size:11px;margin:5px 0}a{color:#9ed5ff}hr{border:0;border-top:1px solid var(--line);margin:16px 0}.pill{font-size:11px;border:1px solid #44657d;color:#bed6e8;padding:6px 10px;border-radius:30px;background:#193249}kbd{font:11px ui-monospace,monospace;border:1px solid #486078;border-radius:3px;padding:1px 3px}footer{font-size:11px;color:#abc0d5;margin-top:10px}#labeltip{color:#ffdba1;font-weight:650}@media(max-width:950px){main{display:block}.view{height:62vh}.side{border:0;border-top:1px solid var(--line)}.work{padding:9px}header{padding:12px}}
+.filterbar{display:flex;align-items:flex-end;flex-wrap:wrap;gap:9px;padding:12px 13px;margin:0 0 11px;background:#122a42;border:1px solid #395f80;border-radius:10px}.filterbar label{display:flex;flex-direction:column;gap:4px;min-width:155px;flex:1 1 170px;color:#b4cde2;font-size:11px;font-weight:600}.filterbar select{width:100%;background:#1b3b56;border-color:#6f9fc1}.filterbar button{padding:8px 11px}.filtertitle{width:100%;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.filtertitle strong{font-size:15px;color:#fff}.highlightcount{font-size:12px;color:#8ef3ee;align-self:center;max-width:100%} @media(max-width:620px){.filterbar label{flex-basis:45%}.filterbar{gap:7px}.tools button{padding:7px 8px}}.toolbar-highlight{display:flex;align-items:center;flex-wrap:wrap;gap:7px;flex:1 1 100%;min-width:250px;padding:9px;border:1px solid #47759a;background:#112c43;border-radius:8px}
+.toolbar-highlight strong{font-size:12px;white-space:nowrap;color:#f4f9ff}
+.toolbar-highlight label{display:flex;align-items:center;gap:5px;color:#a9cce3;font-size:11px;min-width:170px;flex:1 1 200px}
+.toolbar-highlight select{min-width:0;flex:1 1 auto;background:#214361;border-color:#7296b6}
+.toolbar-highlight button{font-size:11px}
+.toolbar-highlight .highlightcount{font-size:11px;color:#88f8e0;min-width:170px;flex:1 1 auto}
+@media(max-width:650px){.toolbar-highlight label{flex:1 1 100%}.toolbar-highlight strong{width:100%}}
+</style></head><body><header><div><h1>Intel LGA1851 — Pin Explorer</h1><div class="muted small">54-column vector grid · DDR0 / DDR1 / DDR2 / DDR3 · source labels vs inferred (?) · AM13/AM14 marked</div></div><span class="pill">Canvas renderer • lightweight</span></header><main><section class="work"><div class="tools">
+<button id="cpu" class="selected">CPU bottom</button><button id="socket">Socket top (mirror)</button><button id="left" title="Q">↶ 90°</button><button id="right" title="E">↷ 90°</button><div class="toolbar-highlight" role="group" aria-label="Highlight organized groups">
+<strong>Highlight organized groups</strong>
+<label>Group <select id="hiGroup" aria-label="Highlight pin group"></select></label>
+<label>Subgroup <select id="hiSub" aria-label="Highlight pin subgroup"></select></label>
+<button id="hiApply" title="Apply highlighting and fit the selected pins">Highlight &amp; fit</button>
+<button id="hiFit" title="Fit highlighted pins to the view">Fit</button>
+<button id="hiClear" title="Remove pin highlighting">Clear</button>
+<span class="highlightcount" id="hiSummary" aria-live="polite">No highlight active</span>
+</div><button id="plus">Zoom +</button><button id="minus">Zoom −</button><button id="max">Max zoom</button><button id="reset">Reset view</button>
+<label> Color mode <select id="color"><option value="pins">Individual / source pin colors</option><option value="sections">Functional sections</option><option value="condition">Inspection status</option></select></label></div>
+<div class="quickkey"><b>Source names / prefixes (no ?):</b>
+<span><i style="background:#161c25"></i>VSS</span>
+<span><i style="background:#f34a4f"></i>VCCCORE</span>
+<span><i style="background:#f29a50"></i>VCCSA</span>
+<span><i style="background:#e2c75a"></i>VCCGT</span>
+<span><i style="background:#c351b7"></i>VDD2</span>
+<b>Source-visible signal families:</b> DDR0, DDR1, DDR2, DDR3 · <b>?</b> = contact assignment inferred
+</div>
+<div class="view" id="view"><canvas id="map" role="img" aria-label="Interactive LGA1851 contact grid" tabindex="0"></canvas><div class="overlay top" id="orientation">CPU underside • Pin A1 ↘</div><div class="overlay bottom" id="zoom">100% • wheel/pinch zoom • drag to pan</div></div>
+<p class="small muted"><b>Four interfaces:</b> The uploaded reference clearly includes signal prefixes <code>DDR0_</code>, <code>DDR1_</code>, <code>DDR2_</code>, and <code>DDR3_</code>. The DDR buttons now select and highlight approximate signal-family contact sets, then fit the camera to them. Region assignments remain provisional. <b>They are not ASUS A1/A2/B1/B2 physical slot numbers.</b> Every unverified per-contact function carries <b>?</b>. No question mark means the name was read from the supplied reference or explicitly imported; click shows the source classification. Other interface filters are estimated functional regions and are not validated pin locations.</p><p class="small muted"><span id="labeltip">At high zoom</span>, every visible contact displays its coordinate and assigned function. <kbd>Q</kbd>/<kbd>E</kbd> rotate, <kbd>+</kbd>/<kbd>−</kbd> zoom.</p>
+<div class="note"><b>Confidence rule:</b> A missing <b>?</b> identifies a name or explicitly qualified <b>[prefix]</b> we can support from readable source text, <em>not</em> independent Intel verification. A <b>?</b> identifies a guess derived from the source contact color, position, or datasheet function names—<b>not a confirmed electrical connection</b>. The original reference is too small to transcribe all DDR bit numbers safely. The 832586-001_S_Ballout.xlsx attachment is still needed for a validated repair-grade netlist. The reconstructed grid has 1,845 selectable contacts, six fewer than the official 1,851 count; do not use it to count pins for socket repair without confirming alignment.</div><div class="status" id="status">Ready.</div>
+</section><aside class="side"><h2>Memory-channel investigation</h2><div class="card"><b>Relevant symptom:</b> Channel A flaky; B1 and B2 work with one stick.<div class="small muted" style="margin-top:4px">Choose <b>DDR interfaces</b> from the top dropdown to highlight memory pins, then inspect flagged AM13 and AM14. The physical section alone does not prove those two contacts carry DDR signals.</div></div><h2>Suspect contacts</h2><div class="card" style="border-color:#c69b46"><div style="font-size:12px;color:#ffe39b;margin-bottom:8px">AM13/AM14 highlighted; guessed signal family marked ?</div><div style="display:flex;gap:8px"><button id="focus13" style="flex:1;background:#66502c;color:#fff0c8">AM13</button><button id="focus14" style="flex:1;background:#66502c;color:#fff0c8">AM14</button></div><p class="small muted" style="margin-bottom:0">Adjacent coordinates by the central opening in the uploaded reference. Highlighted in amber in every mode. Electrical nets are unverified.</p></div><h2>Selected contact</h2><div class="card" id="details"><span class="small muted">No pad selected</span><div class="pin">Click a pad</div>Zoom in to see pin labels.</div><div class="mark" id="marks"><button data-mark="clear" class="selected">Clear</button><button data-mark="bent">Bent</button><button data-mark="suspect">Suspect</button><button data-mark="ok">OK</button></div>
+<h2 id="legendtitle">Color code reference · signal examples</h2><div class="legend" id="legend"></div><div class="small muted" id="legendnote" style="margin-top:9px">Labels denote observed functions in the corresponding source areas. A color is not an exact signal assignment on its own.</div><div class="small muted" id="sourcecount" style="margin-top:6px"></div><hr><h2>Highlighted pins</h2><div class="highlightlist" id="hiList">Choose a group at the top of the map to highlight contacts.</div><div class="hint">The first 160 matching pins are listed. Click one to jump to it.</div><hr><h2>Find pad / signal</h2><div class="field"><input id="search" placeholder="A1, BD47, DDR..." aria-label="Find pin"><button id="find">Find</button></div><hr><h2>Import exact pin labels</h2><div class="small muted">CSV or TSV lines: <code>BD47,VSS</code> — imported names show no ? (source supplied) and require coordinate/orientation verification. Importing does not verify the physical orientation.</div><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain"><textarea id="paste" placeholder="BD47,VSS&#10;A1,GROUND"></textarea><button id="import">Import pasted names</button><div class="small muted" id="importmsg"></div><hr><button id="export">Export inspection marks (.csv)</button><footer>Source-color label reference: user-uploaded LGA1851 pinout screenshot. Labels are based on visible source nets or intentionally coarse functional zones. Reference: uploaded LGA1851 matrix and Intel physical land-pattern drawing. No external or embedded images are loaded. Official pin names: Intel 832586-001_S_Ballout.xlsx. This is a diagnostic visualization, not a motherboard schematic or an electrically verified socket pinout.</footer></aside></main>
+<script>"use strict";(()=>{
+const ROWS=["BD","BC","BB","BA","AY","AW","AV","AU","AT","AR","AP","AN","AM","AL","AK","AJ","AH","AG","AF","AE","AD","AC","AB","AA","Y","V","U","T","R","P","N","M","L","K","J","H","G","F","E","D","C","B","A"], CODES=["xxsBkBkbkbkbkBBkyyyyyyykwvwkwvwkGGGGGGkBBkckckykykykxx","xsBkBkbkbkbkBkBkykykykBwwwwwwwwBkGkGkGkBkckckckykykysx","sBkBkBkBkbkbkBkykykykykwkwvwvwkGGkGkGkGkBkckckykykBkBs","skykBkBkbsbkBkkykkykykGkGkykykykkGkGkGkBkckckckykykBks","sykykkkkkkkkkkbkBkkGkGkGkGkykykyykBkskkkBkkkkkkkkkBkBs","skyktkBBkBkkbbkbkBkkGkGkGkykykskkBkBkcckkyykkBkBBkkBks","kykykkBkBkBkbkbkBBkGkGkGkGktkykykBBkckckckyktkBkBkBkBk","ykykkykBkBkbkbkBkkwkwkGkGkykykwkwkkBkckckyktkBkBkkkBkb","kykkkkokBkBkbkbmbmmwwwkGktktkswwwwskckckyktkBkBkbkBkbk","ckckytktkskskskmmmmmkwskGktkkskwkwkskcktktkgkBkbkkkbkb","kckktktkokskrkrmrrmmmkuukukukkukskukskvkkkgkbkbkbkbkbk","ccckktkokmkurrrrrrrrrrrrrrrrrrrrkrrrkvvkkrsskbkbbkkbkb","ccckmummmmskrrrrrmrrrrkrrrrkrrrrkrrrkvvkrwsububuuubkby","ckcksmkmkmk...............................wrkrtrrrycyy","kckkmmkkmks...............................ssksyyyyygyy","ckvuukuukuu...............................wsswmsbbyyyy","kyrrrrrrrrr...............................swwwskBBkmyt","rrrrrrrrrrr...............................wwkwwkbbkvvw","rrrrrrrrrrr...............................kyyykkBBkvvv","rrrurururur...............................tytytkbckvvw","rrrrrrrrrrr...............................kykyykBBkkvv","rrrkrkrkrkr...............................tyyyykkkkvvw","rrrrrrrrrrr...............................kytyykBBkkvv","rrrkrkrkrkr...............................tykyykkkkvvw","rrrurururur...............................tyyyykbbkyww","rrrrrrrrrrr...............................uyyyykbbkyrr","rrrkrurkrkr...............................rytyykkkkrrt","rrrrrrrrrrr...............................rryyykBBkkrr","rrrkrkrkrkrrrrrrrrrrkvvvvkvvvkrksrmrrrmrrrmrsyykkkkrrt","rrrrrrrrrrrkrrkrrkrkvvvvsskskkrssrrrrrrrrrrryyykcckkrr","rrrururururrrrrrrrrcvvvvkskskskskkkkkmmummummvkkkkkrrt","rrrrrrrrrrrrrrrrrrrsvvvmBkBkBkBkBkBkBkBmvkBkvkBkskskrr","rrrrrurrrrrrrruruuukvvvkBkBkBkBkBkBkBkBkvmvmvkBkkkkrrt","rrrrrrrrrrruusskwkwkwkwkBkBkBkskBkBkkkBkvkmkmkkkkkkkkg","rrrrrrrrrrrccsskwkwkwkwkkBkBkBkBkssskBkBkBmvkBkBkBkBkg","rrrrrrrrrruscckksksksksgkBkBkBkBkssskBkBkBkBkBkBkBkBkg","rrrrrrrrrukccsskwkwkwkwkgGkskckckkskkBkBkkkBkBkkkkksky","rrrrrrrrusssccskwkwkwkwkgBkBkBkBkvgkBkBkBkBkBkBkBkckky","rrrrrrrwmsgccsGkskskskkkkBkBkBkBkskkBkBkBkBkBkBkBkckww","rrrrrrrwbggscggvvvvvmvmvkskckkkkkggkkkkkkkkkkkkkkkkkkk","srrrrrrmbgygogovwvBvvmvvbkvkBkbksgkwksksgggggggssgksks","xsrrrrrbmkyoyuytwccBccwkBkBkBkBkGgswuwssgkgkgkGkGgkwsx","xxrrrrrbmyyykukyvccskcvvkskskskkskwkwkwkggggggsssgysxx"], PAL={"k":["#161c25","VSS / black in source"],"r":["#f34a4f","Red \u2022 power-looking"],"b":["#285baf","Deep blue"],"B":["#83b9e9","Light blue"],"c":["#26b9d4","Cyan"],"g":["#2f996d","Green"],"G":["#adcf87","Pale green"],"y":["#e2c75a","Yellow"],"t":["#eab37b","Tan"],"o":["#f29a50","Orange"],"m":["#c351b7","Magenta"],"v":["#9475c4","Violet"],"w":["#dfebee","White/cream"],"s":["#677788","Dark gray"],"u":["#a6b0bc","Other/undetermined"],"x":["#29303c","No contact / hatched reference"],".":["","Central opening"]};
+const PITCH=24,LEFT=51,TOP=47,COLS=54,HEIGHT=43,W=LEFT*2+COLS*PITCH,H=TOP*2+HEIGHT*PITCH,CX=W/2,CY=H/2;
+// Function names and confidence are based on the user's source image. The picture
+// is not embedded or loaded. Never represent a visual/color inference as verified.
+const SECTION={
+ ddr0:['#388bd0','DDR0? · region inferred'],ddr1:['#4171d0','DDR1? · region inferred'],
+ ddr2:['#39b3a8','DDR2? · region inferred'],ddr3:['#a277d0','DDR3? · region inferred'],
+ ground:['#273443','VSS · ground'],core:['#e45a52','VCCCORE · core region?'],
+ gt:['#e2cb67','VCCGT · graphics region?'],sa:['#f4a358','VCCSA · agent region?'],
+ vdd:['#b557ce','VDD2 · DDR power region?'],power:['#be7374','Other power / supply (?)'],
+ io:['#6888a0','I/O / PCIe / DMI (?)'],other:['#8294a2','Mixed signals (?)']};
+const SOURCE_LEGEND={
+ k:['VSS — source label','Black cells repeatedly labeled VSS'],
+ r:['VCCCORE / VCCSA / I/O','Red in the large core block visibly says VCCCORE; other red cells have distinct functions'],
+ b:['DDR0/1/2/3 DQ/DQS or PCIe (?)','Deep blue does not uniquely identify a net'],
+ B:['DDR0/1/2/3 DQ/DQS or PCIe (?)','Pale blue in the top bank is DDR-related'],
+ c:['DDR data or GPIO (?)','Cyan upper-bank DDR / lower-bank GPIO'],
+ g:['DDR/control / GPIO (?)','Green is context dependent'],
+ G:['DDR0/1/2/3 CA (?)','Pale green in upper bank includes CA signals'],
+ y:['DDR command / VCCGT (?)','VCCGT power block at right; other yellow cells are CA/controls'],
+ t:['DDR0/1/2/3 CA/clock (?)','Tan in upper bank is often command/address; exact bit unknown'],
+ o:['VCCSA / DDR control (?)','Orange system-agent supply region; elsewhere mixed'],
+ m:['VDD2 / DDR DQ (?)','Magenta/pink: DDR and power appear in different locations'],
+ v:['VDD2 / DDR/control (?)','Violet: exact function depends on coordinate'],
+ w:['Clock / RSVD / control (?)','White cells have multiple signal families'],
+ s:['RSVD / sideband (?)','Dark gray source cells have mixed labels'],
+ u:['I/O / power (?)','Mixed control and power nets']};
+const FAMILY_DESCRIPTION={
+ ddr0:'DDR0 memory interface (source family; per-contact function may be guessed)',
+ ddr1:'DDR1 memory interface (source family; per-contact function may be guessed)',
+ ddr2:'DDR2 memory interface (source family; per-contact function may be guessed)',
+ ddr3:'DDR3 memory interface (source family; per-contact function may be guessed)',
+ ground:'VSS / Ground',core:'VCCCORE / Processor core power',gt:'VCCGT / Graphics power',
+ sa:'VCCSA / System agent supply',vdd:'VDD2 / DDR interface power',
+ power:'Power/control region (inferred)',io:'PCIe / DMI / GPIO / interface region (inferred)',other:'Mixed-function region (inferred)'};
+// Explicit locations verified visually for the source's distinctive large rail blocks.
+// The screenshot does not resolve most individual DDR bit indices.
+const PIN_SOURCE=new Map([
+ ['BD29','VDD2'],['BD25','VDD2'],
+ ['BB28','VDD2'],['BB26','VDD2']
+]);
+// Readable *prefixes* from specific cells in the supplied 54-column matrix.
+// These deliberately omit DDR bit indices that the raster reference cannot resolve.
+const PIN_SOURCE_PREFIX=new Map([
+ ['BC52','DDR1_DQ [prefix]'],['BB51','DDR1_DQ [prefix]'],
+ ['BA46','DDR0_DQ [prefix]'],['BA44','DDR0_DQ [prefix]'],
+ ['BD33','DDR1_CA [prefix]'],['BD32','DDR1_CA [prefix]'],
+ ['BD35','DDR1_CA [prefix]'],['BD34','DDR1_CA [prefix]'],
+ ['BA32','DDR0_CA [prefix]'],['BA30','DDR0_CA [prefix]'],
+ ['BD26','DDR2_CLK [prefix]'],['BD24','DDR2_CLK [prefix]'],
+ ['BD22','DDR3_CA [prefix]'],['BD21','DDR3_CA [prefix]'],
+ ['BD20','DDR3_CA [prefix]'],['BD19','DDR3_CA [prefix]'],
+ ['BD18','DDR3_CA [prefix]'],['BD17','DDR3_CA [prefix]']
+]);
+function isCoreBlock(d){return d.code==='r' && ((d.r>=11&&d.r<=13&&d.c>=11&&d.c<=35)||(d.r>=16&&d.r<=38&&d.c<=10)||(d.r>=28&&d.r<=35&&d.c<=19));}
+function isGTBlock(d){return d.code==='y'&&d.r>=17&&d.r<=27&&d.c>=32&&d.c<=37;}
+function isSABlock(d){return d.code==='o'&&d.r>=10&&d.r<=13&&d.c>=31&&d.c<=37;}
+function sourceNet(d){
+ if(PIN_SOURCE.has(d.id))return PIN_SOURCE.get(d.id);
+ if(PIN_SOURCE_PREFIX.has(d.id))return PIN_SOURCE_PREFIX.get(d.id);
+ if(d.code==='k')return'VSS';
+ if(isCoreBlock(d))return'VCCCORE';
+ if(isGTBlock(d))return'VCCGT';
+ if(isSABlock(d))return'VCCSA';
+ return'';
+}
+// The four distinct prefixes are transcribed from the user's source image.
+// Region boundaries are **not** verified individual pin routing; use ? per pad.
+function ddrGroup(d){const col=54-d.c;
+ if(col>=45)return'ddr1';
+ if(col>=34)return'ddr0';
+ if(col>=27)return'ddr1';
+ if(col>=23)return'ddr2';
+ if(col>=15)return'ddr3';
+ if(col>=8)return'ddr2';
+ return'ddr3';
+}
+function ddrGuess(d){const x=ddrGroup(d).toUpperCase();
+ if('bBc'.includes(d.code))return x+'_DQ/DQS?';
+ if('Gty'.includes(d.code))return x+'_CA?';
+ if('vwm'.includes(d.code))return x+'_CLK/CTRL?';
+ if('gsou'.includes(d.code))return x+'_CTRL?';
+ return x+'_SIG?';
+}
+function guessedNet(d){
+ if(d.r<=9)return ddrGuess(d);
+ if(d.r<=12){
+  if('bBcGty'.includes(d.code))return ddrGuess(d);
+  if(d.code==='r')return'VCC/CTRL?';
+  if(d.code==='w')return'RSVD/CTRL?';
+  if('mvo'.includes(d.code))return'VDD/CTRL?';
+  return'SIDEBAND?';
+ }
+ if(d.c<=11){return d.code==='r'?'VCCCORE?':'POWER/CTRL?';}
+ if(d.r<=27){
+  if(d.code==='r')return'POWER/CTRL?';
+  if('yvmo'.includes(d.code))return'VCCGT/IO?';
+  if('bBc'.includes(d.code))return'CTRL/DATA?';
+  return'IO/CTRL?';
+ }
+ if(d.c<=24){if('bBc'.includes(d.code))return'PCIe_RX/TX?';return'CORE/PCIe?';}
+ if(d.c<=41){if('bBc'.includes(d.code))return'PCIe_RX/TX?';if('Gg'.includes(d.code))return'GPIO?';return'PCIe/DMI?';}
+ if('Gg'.includes(d.code))return'GPIO?';
+ if('bBc'.includes(d.code))return'PCIe/DMI?';
+ return'PCH/IO?';
+}
+function net(d){return names.get(d.id)||sourceNet(d)||guessedNet(d);}
+function evidence(d){if(names.has(d.id))return'Imported signal name (not independently verified)';if(PIN_SOURCE_PREFIX.has(d.id))return'Readable DDR family prefix only; bit number not resolved';if(PIN_SOURCE_PREFIX.has(d.id))return'Readable DDR family prefix only; bit number not resolved';if(sourceNet(d))return'Visible repeated name / distinctive cell in supplied reference';return'Inferred from color and broad source region (NOT pinout verified)';}
+function confidence(d){return names.has(d.id)?'imported':sourceNet(d)?'source':'guessed';}
+function sectionKey(d){
+ const n=net(d);
+ if(n==='VSS')return'ground';if(n==='VCCCORE')return'core';if(n==='VCCGT')return'gt';if(n==='VCCSA')return'sa';if(n==='VDD2')return'vdd';
+ if(d.r<=9||d.r<=12&&'bBcGty'.includes(d.code))return ddrGroup(d);
+ if(d.c<=10&&d.r<=35)return'core';
+ if(d.r<=27&&d.c>=32&&d.c<=39)return'gt';
+ if(d.r<=27)return'power';
+ return'io';
+}
+function family(d){return FAMILY_DESCRIPTION[sectionKey(d)]||'Mixed signals';}
+function basis(d){return evidence(d);}
+function compactFamily(d){const n=net(d);return n.length>17?n.replace(/_/g,'_').slice(0,16)+'?':n;}
+
+function inRect(d,r0,r1,c0,c1){return d.r>=r0&&d.r<=r1&&d.c>=c0&&d.c<=c1;}
+function isDDRish(d){let n=net(d);return /^DDR[0-3]_/.test(n)||(d.r<=12&&confidence(d)==='guessed'&&/^DDR[0-3]_/.test(guessedNet(d)));}
+function isDisplayRegion(d){return inRect(d,36,42,10,22);} // source floorplan DISPLAY block, approximate
+function isTCPRegion(d){return inRect(d,31,35,17,23);} // source floorplan TCP block, approximate
+function isPCIeRegion(d){return inRect(d,30,42,23,46);} // lower center/right HSIO area, approximate
+function pcieRegionIndex(d){if(!isPCIeRegion(d))return 0; if(d.c<=30)return 1; if(d.c<=38)return 2; return 3;}
+function isPCHRegion(d){return inRect(d,28,42,42,53);} // far-right lower chipset/IO side, approximate
+function isDMIRegion(d){return inRect(d,20,33,51,53)||(/DMI/.test(net(d)));}
+function isCSPIRegion(d){return inRect(d,14,18,51,53);} // cSPI-labeled edge strip, approximate
+function isDIRRegion(d){return inRect(d,11,14,51,53);} // DIR-labeled edge strip, approximate
+function isGPIORegion(d){return /GPIO/.test(net(d)) || (isPCHRegion(d)&&'Gg'.includes(d.code));}
+function isDisplayIO(d){return isDisplayRegion(d)&&('bBcGgcyvw'.includes(d.code)||/DISPLAY/.test(net(d)));}
+function isPCIeLaneish(d){return /PCIe|RX\/TX|DMI/.test(net(d)) || (isPCIeRegion(d)&&'bBc'.includes(d.code));}
+const HGROUPS={
+ none:{label:'No organized highlight',subs:{all:{label:'None',test:d=>false}}},
+ ddr:{label:'DDR interfaces',subs:{
+  all:{label:'All DDR',test:d=>isDDRish(d)},
+  ddr0:{label:'DDR0',test:d=>/^DDR0_/.test(net(d))||(ddrGroup(d)==='ddr0'&&isDDRish(d))},
+  ddr0dq:{label:'DDR0 DQ/DQS',test:d=>/^DDR0_DQ/.test(net(d))||(ddrGroup(d)==='ddr0'&&/DQ|DQS/.test(guessedNet(d)))},
+  ddr0ca:{label:'DDR0 CA/CMD',test:d=>/^DDR0_CA/.test(net(d))||(ddrGroup(d)==='ddr0'&&/CA/.test(guessedNet(d)))},
+  ddr0clk:{label:'DDR0 CLK/CTRL?',test:d=>/^DDR0_CLK/.test(net(d))||(ddrGroup(d)==='ddr0'&&/CLK|CTRL/.test(guessedNet(d)))},
+  ddr1:{label:'DDR1',test:d=>/^DDR1_/.test(net(d))||(ddrGroup(d)==='ddr1'&&isDDRish(d))},
+  ddr1dq:{label:'DDR1 DQ/DQS',test:d=>/^DDR1_DQ/.test(net(d))||(ddrGroup(d)==='ddr1'&&/DQ|DQS/.test(guessedNet(d)))},
+  ddr1ca:{label:'DDR1 CA/CMD',test:d=>/^DDR1_CA/.test(net(d))||(ddrGroup(d)==='ddr1'&&/CA/.test(guessedNet(d)))},
+  ddr1clk:{label:'DDR1 CLK/CTRL?',test:d=>/^DDR1_CLK/.test(net(d))||(ddrGroup(d)==='ddr1'&&/CLK|CTRL/.test(guessedNet(d)))},
+  ddr2:{label:'DDR2',test:d=>/^DDR2_/.test(net(d))||(ddrGroup(d)==='ddr2'&&isDDRish(d))},
+  ddr2dq:{label:'DDR2 DQ/DQS',test:d=>/^DDR2_DQ/.test(net(d))||(ddrGroup(d)==='ddr2'&&/DQ|DQS/.test(guessedNet(d)))},
+  ddr2ca:{label:'DDR2 CA/CMD',test:d=>/^DDR2_CA/.test(net(d))||(ddrGroup(d)==='ddr2'&&/CA/.test(guessedNet(d)))},
+  ddr2clk:{label:'DDR2 CLK/CTRL',test:d=>/^DDR2_CLK/.test(net(d))||(ddrGroup(d)==='ddr2'&&/CLK|CTRL/.test(guessedNet(d)))},
+  ddr3:{label:'DDR3',test:d=>/^DDR3_/.test(net(d))||(ddrGroup(d)==='ddr3'&&isDDRish(d))},
+  ddr3dq:{label:'DDR3 DQ/DQS',test:d=>/^DDR3_DQ/.test(net(d))||(ddrGroup(d)==='ddr3'&&/DQ|DQS/.test(guessedNet(d)))},
+  ddr3ca:{label:'DDR3 CA/CMD',test:d=>/^DDR3_CA/.test(net(d))||(ddrGroup(d)==='ddr3'&&/CA/.test(guessedNet(d)))},
+  ddr3clk:{label:'DDR3 CLK/CTRL?',test:d=>/^DDR3_CLK/.test(net(d))||(ddrGroup(d)==='ddr3'&&/CLK|CTRL/.test(guessedNet(d)))},
+  ddrpwr:{label:'DDR power / VDD2',test:d=>/VDD2|VDD/.test(net(d))}
+ }},
+ display:{label:'Display / media',subs:{
+  display:{label:'DISPLAY [region]',test:d=>isDisplayRegion(d)},
+  hdmidp:{label:'HDMI? / DP? possible DISPLAY contacts (unverified)',test:d=>isDisplayIO(d)},
+  hdmi:{label:'HDMI exact names (imported only)',test:d=>/HDMI/i.test(net(d))},
+  dp:{label:'DisplayPort exact names (imported only)',test:d=>/^(DP_|DDI_.*DP|.*DISPLAYPORT)/i.test(net(d))},
+  tcp:{label:'TCP [region]',test:d=>isTCPRegion(d)}
+ }},
+ pcie:{label:'PCIe / high-speed I/O',subs:{
+  all:{label:'All PCIe?/HSIO',test:d=>isPCIeRegion(d)||isPCIeLaneish(d)},
+  pcie1:{label:'PCIe 1? approximate zone',test:d=>pcieRegionIndex(d)===1},
+  pcie2:{label:'PCIe 2? approximate zone',test:d=>pcieRegionIndex(d)===2},
+  pcie3:{label:'PCIe 3? approximate zone',test:d=>pcieRegionIndex(d)===3},
+  lanes:{label:'PCIe RX/TX?',test:d=>isPCIeLaneish(d)}
+ }},
+ pch:{label:'PCH / chipset-side I/O',subs:{
+  all:{label:'PCH / IO? region',test:d=>isPCHRegion(d)},
+  dmi:{label:'DMI [region]',test:d=>isDMIRegion(d)},
+  cspi:{label:'cSPI [region]',test:d=>isCSPIRegion(d)},
+  dir:{label:'DIR [region]',test:d=>isDIRRegion(d)},
+  gpio:{label:'GPIO?',test:d=>isGPIORegion(d)}
+ }},
+ power:{label:'Power / rails',subs:{
+  gnd:{label:'VSS',test:d=>net(d)==='VSS'},
+  core:{label:'VCCCORE',test:d=>net(d)==='VCCCORE'||/VCCCORE/.test(net(d))},
+  gt:{label:'VCCGT',test:d=>net(d)==='VCCGT'||/VCCGT/.test(net(d))},
+  sa:{label:'VCCSA',test:d=>net(d)==='VCCSA'||/VCCSA/.test(net(d))},
+  vdd2:{label:'VDD2',test:d=>net(d)==='VDD2'||/VDD2/.test(net(d))},
+  other:{label:'Other power/control?',test:d=>/POWER|CTRL|VCC\/CTRL|VDD\/CTRL/.test(net(d)) && !/^DDR[0-3]_/.test(net(d))}
+ }},
+ source:{label:'Confidence / source basis',subs:{
+  src:{label:'Source / imported (no ?)',test:d=>confidence(d)!=='guessed'},
+  imp:{label:'Imported labels',test:d=>names.has(d.id)},
+  inf:{label:'Inferred only (?)',test:d=>confidence(d)==='guessed'}
+ }},
+ suspect:{label:'Inspection / suspects',subs:{
+  marked:{label:'All marked pads',test:d=>marks.has(d.id)},
+  am13:{label:'AM13',test:d=>d.id==='AM13'},
+  am14:{label:'AM14',test:d=>d.id==='AM14'}
+ }}
+};
+const MARKCOL={bent:'#ff627b',suspect:'#facd5b',ok:'#4dd6a2',clear:'#657e99'};
+const $=id=>document.getElementById(id),canvas=$('map'),view=$('view'),ctx=canvas.getContext('2d',{alpha:false});
+let cw=900,ch=650,dpr=1,fit=1,zoom=1,px=0,py=0,rotation=0,mirror=false,mode='pins',selected='AM13',drag=null,dirty=false;
+let names=new Map(),marks=new Map();marks.set('AM13','suspect');marks.set('AM14','suspect');let hiGroup='none',hiSub='all',hiSet=new Set(),hiLabel='';const pins=[],byId=new Map();
+function group(r,c){if(r<=12)return'ddr';if(r<=27)return c<=11?'core':'power';return c<=11?'core':'io';}
+for(let r=0;r<HEIGHT;r++){for(let c=0;c<COLS;c++){let code=CODES[r][c];if(code==='.'||code==='x')continue;let d={r,c,code,id:ROWS[r]+(54-c),group:group(r,c),x:LEFT+(c+.5)*PITCH,y:TOP+(r+.5)*PITCH};pins.push(d);byId.set(d.id,d);}}
+const count=pins.length;
+function status(x){$('status').textContent=x;}
+function applyHighlight(){const g=HGROUPS[hiGroup]||HGROUPS.none;const sub=g.subs[hiSub]||Object.values(g.subs)[0];const ddrSub=hiGroup==='ddr'?hiSub.match(/^ddr([0-3])/):null;const eligible=d=>{if(!sub.test(d))return false;if(!ddrSub)return true;const n=net(d).match(/^DDR([0-3])_/);return isDDRish(d)&&(n? n[1]===ddrSub[1]:ddrGroup(d)==='ddr'+ddrSub[1]);};hiSet=new Set(pins.filter(eligible).map(d=>d.id));hiLabel=(g.label==='No organized highlight'?'None':g.label+' → '+sub.label);$('hiSummary').textContent=hiSet.size?`${hiSet.size} pins highlighted · ${hiLabel}`:hiGroup==='none'?'No highlight active':`No matches · ${hiLabel}`;const list=[...hiSet].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('hiList').innerHTML=!hiSet.size?'Highlighted pads will appear here.':list.slice(0,160).map(id=>`<a data-hi-pin="${id}">${id}</a>`).join(' · ')+(list.length>160?`<div style="margin-top:6px;color:#abc0d5">… ${list.length-160} more</div>`:'');document.querySelectorAll('[data-hi-pin]').forEach(a=>a.onclick=()=>{const d=byId.get(a.dataset.hiPin);if(d){select(d);zoom=Math.max(zoom,12);let q=geom(d.x,d.y);px+=cw/2-q.x;py+=ch/2-q.y;schedule();}});schedule();}
+function populateHiGroups(){const gs=$('hiGroup');gs.innerHTML=Object.entries(HGROUPS).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');gs.value=hiGroup;populateHiSubs();}
+function populateHiSubs(){const ss=$('hiSub'),g=HGROUPS[hiGroup]||HGROUPS.none;ss.innerHTML=Object.entries(g.subs).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');if(!g.subs[hiSub])hiSub=Object.keys(g.subs)[0];ss.value=hiSub;}
+function fitHi(){
+ if(!hiSet.size){status('No matching pins in this selection.');return;}
+ const active=pins.filter(d=>hiSet.has(d.id));
+ let xMin=Infinity,xMax=-Infinity,yMin=Infinity,yMax=-Infinity,sx=0,sy=0;
+ for(const d of active){
+  let x=d.x-CX,y=d.y-CY;if(mirror)x=-x;
+  for(let i=0;i<rotation/90;i++){const t=x;x=-y;y=t;}
+  xMin=Math.min(xMin,x);xMax=Math.max(xMax,x);yMin=Math.min(yMin,y);yMax=Math.max(yMax,y);sx+=x;sy+=y;
+ }
+ const pad=2.5*PITCH;
+ const xScale=Math.max(1,xMax-xMin+pad),yScale=Math.max(1,yMax-yMin+pad);
+ zoom=Math.max(.65,Math.min(20,Math.min((cw-60)/(xScale*fit),(ch-60)/(yScale*fit))));
+ px=-(sx/active.length)*fit*zoom;py=-(sy/active.length)*fit*zoom;
+ schedule();status('Fitted '+hiSet.size+' highlighted contacts.');
+}
+function activateHighlight(group,sub,fitView=false){
+ hiGroup=group;hiSub=sub;populateHiGroups();applyHighlight();
+ if(fitView&&hiSet.size)fitHi();
+ details();
+}
+
+function geom(x,y){let dx=x-CX,dy=y-CY;if(mirror)dx=-dx;for(let i=0;i<rotation/90;i++){let t=dx;dx=-dy;dy=t;}return{x:cw/2+px+dx*fit*zoom,y:ch/2+py+dy*fit*zoom};}
+function inv(x,y){let dx=(x-cw/2-px)/(fit*zoom),dy=(y-ch/2-py)/(fit*zoom);for(let i=0;i<rotation/90;i++){let t=dx;dx=dy;dy=-t;}if(mirror)dx=-dx;return{x:dx+CX,y:dy+CY};}
+function clr(d){if(mode==='sections')return SECTION[sectionKey(d)][0];if(mode==='condition')return marks.has(d.id)?MARKCOL[marks.get(d.id)]:'#526478';return PAL[d.code][0];}
+function schedule(){if(dirty)return;dirty=true;requestAnimationFrame(draw);}
+function size(){const box=view.getBoundingClientRect();cw=Math.max(200,box.width);ch=Math.max(200,box.height);dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);fit=Math.min((cw-70)/W,(ch-52)/H);schedule();}
+function roundRect(x,y,w,h,rad){ctx.beginPath();ctx.roundRect(x,y,w,h,rad);}
+function draw(){dirty=false;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);ctx.fillStyle='#0b1928';ctx.fillRect(0,0,cw,ch);
+ctx.save();ctx.translate(cw/2+px,ch/2+py);ctx.scale(fit*zoom,fit*zoom);ctx.rotate(rotation*Math.PI/180);ctx.scale(mirror?-1:1,1);ctx.translate(-CX,-CY);
+// Actual rendered geometry, no raster photo or embedded graphics.
+ctx.fillStyle='#172a39';ctx.strokeStyle='#64819b';ctx.lineWidth=2;roundRect(LEFT-24,TOP-24,COLS*PITCH+48,HEIGHT*PITCH+48,12);ctx.fill();ctx.stroke();
+ctx.fillStyle='#101d2c';ctx.strokeStyle='#496177';ctx.lineWidth=.75;ctx.fillRect(LEFT,TOP,COLS*PITCH,HEIGHT*PITCH);ctx.strokeRect(LEFT,TOP,COLS*PITCH,HEIGHT*PITCH);
+for(let d of pins){let sp=geom(d.x,d.y);if(sp.x<-100||sp.x>cw+100||sp.y<-100||sp.y>ch+100)continue;let color=clr(d);ctx.fillStyle=color;const x=LEFT+d.c*PITCH+1.4,y=TOP+d.r*PITCH+1.4;roundRect(x,y,PITCH-2.8,PITCH-2.8,1.4);ctx.fill();if(d.code==='k'&&mode==='pins'){ctx.strokeStyle='#273849';ctx.lineWidth=.65;ctx.strokeRect(x+.4,y+.4,PITCH-3.6,PITCH-3.6);}if(marks.has(d.id)&&mode!=='condition'){ctx.lineWidth=2.2;ctx.strokeStyle=MARKCOL[marks.get(d.id)];ctx.strokeRect(x+1,y+1,PITCH-5,PITCH-5);}}
+if(hiSet.size){for(let d of pins){let sp=geom(d.x,d.y);if(sp.x<-100||sp.x>cw+100||sp.y<-100||sp.y>ch+100)continue;const x=LEFT+d.c*PITCH+1.4,y=TOP+d.r*PITCH+1.4;if(!hiSet.has(d.id)){ctx.fillStyle='#06111bea';ctx.fillRect(x+0.7,y+0.7,PITCH-4.2,PITCH-4.2);}else{ctx.fillStyle='#8efff130';ctx.fillRect(x+1,y+1,PITCH-4,PITCH-4);ctx.lineWidth=2.6;ctx.strokeStyle='#7affea';ctx.strokeRect(x+0.5,y+0.5,PITCH-3.8,PITCH-3.8);ctx.strokeStyle='#002834';ctx.lineWidth=.75;ctx.strokeRect(x+2.5,y+2.5,PITCH-7.8,PITCH-7.8);}}}
+// Contact-free central window and physical bank seams.
+let x0=LEFT+11*PITCH,y0=TOP+13*PITCH;
+ctx.fillStyle='#0b1928';ctx.strokeStyle='#7892a5';ctx.lineWidth=2;ctx.fillRect(x0,y0,31*PITCH,15*PITCH);ctx.strokeRect(x0,y0,31*PITCH,15*PITCH);
+ctx.strokeStyle='#7892a5';ctx.lineWidth=2.6;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(LEFT+42*PITCH,TOP);ctx.lineTo(LEFT+42*PITCH,TOP+13*PITCH);ctx.moveTo(LEFT+11*PITCH,TOP+28*PITCH);ctx.lineTo(LEFT+11*PITCH,TOP+43*PITCH);ctx.stroke();ctx.setLineDash([]);
+// Corner graphics are hatch symbols, not selectable contacts.
+ctx.strokeStyle='#718292';ctx.lineWidth=1;for(let r=0;r<HEIGHT;r++)for(let c=0;c<COLS;c++)if(CODES[r][c]==='x'){let x=LEFT+c*PITCH,y=TOP+r*PITCH;ctx.strokeRect(x+1,y+1,PITCH-2,PITCH-2);ctx.beginPath();ctx.moveTo(x+2,y+2);ctx.lineTo(x+PITCH-2,y+PITCH-2);ctx.moveTo(x+PITCH-2,y+2);ctx.lineTo(x+2,y+PITCH-2);ctx.stroke();}
+// Triangle is drawn at reference A1 corner and follows the transform.
+ctx.beginPath();ctx.moveTo(LEFT+COLS*PITCH+8,TOP+HEIGHT*PITCH+8);ctx.lineTo(LEFT+COLS*PITCH+8,TOP+HEIGHT*PITCH-15);ctx.lineTo(LEFT+COLS*PITCH-15,TOP+HEIGHT*PITCH+8);ctx.closePath();ctx.fillStyle='#ffe083';ctx.fill();
+ctx.restore();
+// Low-zoom captions identify the real functional sections visible in the supplied floorplan.
+if(zoom<=1.85 && mode==='sections'){
+ for(let a of [{text:'DDR1 region?',x:LEFT+5.3*PITCH,y:TOP+5*PITCH},{text:'DDR0 region?',x:LEFT+17*PITCH,y:TOP+5*PITCH},{text:'DDR3 region?',x:LEFT+36*PITCH,y:TOP+5*PITCH},{text:'DDR2 region?',x:LEFT+44*PITCH,y:TOP+5*PITCH},{text:'VCCCORE',x:LEFT+5.5*PITCH,y:TOP+22*PITCH},{text:'Power / I/O?',x:LEFT+48*PITCH,y:TOP+22*PITCH},{text:'PCIe / DISPLAY?',x:LEFT+36*PITCH,y:TOP+37*PITCH}]){
+  let q=geom(a.x,a.y);if(q.x<20||q.x>cw-20||q.y<12||q.y>ch-12)continue;
+  ctx.font='bold 11px system-ui';let w=Math.min(175,ctx.measureText(a.text).width+17);ctx.fillStyle='#0b1727db';roundRect(q.x-w/2,q.y-11,w,23,5);ctx.fill();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f4f7fb';ctx.fillText(a.text,q.x,q.y+1,w-8);
+ }
+}
+// Labels are screen-upright, and only onscreen pads are processed at high zoom.
+const pw=PITCH*fit*zoom;const show=pw>=45;
+if(show){const fs=Math.min(15,Math.max(9,pw*.15));for(let d of pins){let q=geom(d.x,d.y);if(q.x<0||q.y<0||q.x>cw||q.y>ch)continue;const name=net(d)||compactFamily(d);const sub=d.id+' · '+(confidence(d)==='guessed'?'inferred':'source');const text=colorText(d);ctx.fillStyle='#081421d6';roundRect(q.x-pw*.48,q.y-pw*.45,pw*.96,pw*.9,3);ctx.fill();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=text;ctx.font=`700 ${fs}px ui-monospace,Consolas,monospace`;let maxW=Math.max(15,pw*.89);ctx.fillText(name,q.x,q.y-fs*.25,maxW);ctx.font=`${Math.max(8,fs*.73)}px ui-monospace,Consolas,monospace`;ctx.fillStyle='#b1c7dc';ctx.fillText(sub,q.x,q.y+fs*.9,maxW);}}
+else if(pw>=23){for(let d of pins){let q=geom(d.x,d.y);if(q.x<0||q.y<0||q.x>cw||q.y>ch)continue;ctx.font=`${Math.max(6,Math.min(10,pw*.43))}px ui-monospace,monospace`;ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#dbe7f4';ctx.fillText(net(d),q.x,q.y,pw*.9);}}
+// Explicit inspection flags remain visible in every coloring mode.
+for(const [id,condition] of marks){const d=byId.get(id);if(!d)continue;const q=geom(d.x,d.y);if(q.x<-pw||q.x>cw+pw||q.y<-pw||q.y>ch+pw)continue;ctx.strokeStyle=MARKCOL[condition]||'#facd5b';ctx.lineWidth=Math.max(2,Math.min(4,pw*.14));ctx.strokeRect(q.x-pw*.47,q.y-pw*.47,pw*.94,pw*.94);}
+// Selected pad outline screen-upright.
+if(selected&&byId.has(selected)){let d=byId.get(selected),q=geom(d.x,d.y);ctx.strokeStyle='#fff0a0';ctx.lineWidth=2;ctx.strokeRect(q.x-pw*.54,q.y-pw*.54,pw*1.08,pw*1.08);if(pw<45){ctx.fillStyle='#e9eff8';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(d.id,q.x,q.y-pw*.65-9);}}
+// Edge labels are rendered by coordinate, not a picture.
+let gap=PITCH*fit*zoom;ctx.font=`${Math.max(8,Math.min(13,gap*.62))}px ui-monospace,Consolas,monospace`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#b7c9da';for(let c=0;c<COLS;c++){if(gap<13&&c%3!==0)continue;for(let y of [TOP-14,TOP+HEIGHT*PITCH+13]){let q=geom(LEFT+(c+.5)*PITCH,y);if(q.x>0&&q.x<cw&&q.y>0&&q.y<ch)ctx.fillText(String(54-c),q.x,q.y);}}for(let r=0;r<HEIGHT;r++){if(gap<11&&r%2)continue;for(let x of [LEFT-18,LEFT+COLS*PITCH+17]){let q=geom(x,TOP+(r+.5)*PITCH);if(q.x>0&&q.x<cw&&q.y>0&&q.y<ch)ctx.fillText(ROWS[r],q.x,q.y);}}
+$('zoom').textContent=Math.round(zoom*100)+'% • '+(show?'pad labels ON': 'zoom further for pad names');$('orientation').textContent=(mirror?'Socket top • mirrored':'CPU bottom • reference')+' • rotation '+rotation+'°';}
+function colorText(d){return d.code==='w'||d.code==='y'||d.code==='G'||d.code==='B'||d.code==='t'?'#f6f8fa':'#eef6fc';}
+function changeZoom(f,x=cw/2,y=ch/2){const before=inv(x,y);zoom=Math.max(.65,Math.min(24,zoom*f));const after=geom(before.x,before.y);px+=x-after.x;py+=y-after.y;schedule();}
+function pick(x,y){let a=inv(x,y),c=Math.floor((a.x-LEFT)/PITCH),r=Math.floor((a.y-TOP)/PITCH);if(c<0||c>=COLS||r<0||r>=HEIGHT)return null;return byId.get(ROWS[r]+(54-c))||null;}
+function select(d){if(!d)return;selected=d.id;details();schedule();status('Selected '+d.id+(net(d)?' · '+net(d):' · '+net(d)+' (inferred)'));}
+function details(){const d=byId.get(selected);if(!d){$('details').innerHTML='<span class="small muted">No pad selected</span><div class="pin">Click a pad</div>Zoom in to see pin labels.';return;}let n=net(d);$('details').innerHTML='<div class="small muted">REFERENCE GRID COORDINATE</div><div class="pin">'+escapeHTML(d.id)+'</div><div><b>Signal / source prefix:</b> '+escapeHTML(n||'Not identified')+'<br><b>Confidence:</b> '+escapeHTML(confidence(d)==='guessed'?'INFERRED (?)':'SOURCE / IMPORTED (no ?)')+'<br><b>Function family:</b> '+escapeHTML(family(d))+'<br><b>Reference color:</b> '+escapeHTML(SOURCE_LEGEND[d.code]?SOURCE_LEGEND[d.code][0]:'Unclassified')+'<br><b>Color note:</b> '+escapeHTML(SOURCE_LEGEND[d.code]?SOURCE_LEGEND[d.code][1]:'')+'<br><b>Evidence:</b> '+escapeHTML(basis(d))+'<br><b>Inspection:</b> '+escapeHTML(marks.get(d.id)||'not marked')+'<br><b>Highlighted by current filter:</b> '+(hiSet.has(d.id)?'yes':'no')+'</div>';document.querySelectorAll('[data-mark]').forEach(b=>b.classList.toggle('selected',(marks.get(d.id)||'clear')===b.dataset.mark));}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function legend(){
+ const ary=mode==='sections'?
+  Object.entries(SECTION).map(([key,[col,label]])=>[col,label,FAMILY_DESCRIPTION[key]]):
+  mode==='condition'?Object.entries(MARKCOL).map(([k,v])=>[v,k,k==='suspect'?'Marked for inspection':'Inspection status']):
+  Object.entries(SOURCE_LEGEND).map(([k,[label,detail]])=>[PAL[k][0],label,detail]);
+ $('legend').innerHTML=ary.map(([col,label,detail])=>'<div class="leg"><span class="swatch" style="background:'+col+'"></span><span><b>'+escapeHTML(label)+'</b><div style="color:#a9c3d8;font-size:10px">'+escapeHTML(detail)+'</div></span></div>').join('');
+ $('legendtitle').textContent=mode==='sections'?'Color-code reference · four DDR groups & power':mode==='condition'?'Inspection condition': 'Source-color reference · observed names & guesses';
+ $('legendnote').textContent='SOURCE (no ?): names visible in the supplied diagram. INFERRED (?): color/region guess, not verified individual electrical assignment.';
+ const exact=pins.filter(d=>sourceNet(d)).length;
+ $('sourcecount').textContent=exact+' source-labeled; '+(pins.length-exact)+' inferred-contact functions; '+names.size+' imported labels; '+pins.length+' drawn pads total.';
+}
+canvas.addEventListener('wheel',e=>{e.preventDefault();let r=canvas.getBoundingClientRect();changeZoom(e.deltaY>0?.8:1.25,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();drag={sx:e.clientX,sy:e.clientY,px,py,picked:pick(e.clientX-r.left,e.clientY-r.top),moved:false};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){px=drag.px+dx;py=drag.py+dy;schedule();}});
+canvas.addEventListener('pointerup',e=>{if(drag&&!drag.moved&&drag.picked)select(drag.picked);drag=null;});canvas.addEventListener('pointercancel',()=>drag=null);
+function turn(d){rotation=(rotation+d+360)%360;px=py=0;schedule();}
+$('cpu').onclick=()=>{mirror=false;$('cpu').classList.add('selected');$('socket').classList.remove('selected');schedule();};
+$('socket').onclick=()=>{mirror=true;$('socket').classList.add('selected');$('cpu').classList.remove('selected');schedule();};
+$('left').onclick=()=>turn(270);$('right').onclick=()=>turn(90);$('plus').onclick=()=>changeZoom(1.5);$('minus').onclick=()=>changeZoom(1/1.5);$('max').onclick=()=>{const p=selected?byId.get(selected):byId.get('BD47');zoom=16;let q=geom(p.x,p.y);px+=cw/2-q.x;py+=ch/2-q.y;schedule();};$('reset').onclick=()=>{zoom=1;px=py=rotation=0;mirror=false;$('cpu').classList.add('selected');$('socket').classList.remove('selected');schedule();};
+$('color').onchange=e=>{mode=e.target.value;legend();schedule();};
+document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{if(!selected){status('Select a pin first.');return;}if(b.dataset.mark==='clear')marks.delete(selected);else marks.set(selected,b.dataset.mark);details();if(hiGroup!=='none')applyHighlight();schedule();});
+function find(){const q=$('search').value.trim().toUpperCase();if(!q)return;let d=byId.get(q)||pins.find(p=>net(p).toUpperCase().includes(q));if(!d){status('No matching contact.');return;}select(d);zoom=12;let hit=geom(d.x,d.y);px+=cw/2-hit.x;py+=ch/2-hit.y;schedule();}
+function focusSuspect(id){const d=byId.get(id);if(!d)return;select(d);zoom=12;px=0;py=0;const q=geom(d.x,d.y);px+=cw/2-q.x;py+=ch/2-q.y;schedule();}
+$('focus13').onclick=()=>focusSuspect('AM13');$('focus14').onclick=()=>focusSuspect('AM14');
+$('hiGroup').onchange=e=>{activateHighlight(e.target.value,Object.keys(HGROUPS[e.target.value].subs)[0]);};$('hiSub').onchange=e=>{activateHighlight(hiGroup,e.target.value);};$('hiApply').onclick=()=>{activateHighlight($('hiGroup').value,$('hiSub').value,true);};$('hiFit').onclick=fitHi;$('hiClear').onclick=()=>{activateHighlight('none','all');status('Highlight cleared.');};$('find').onclick=find;$('search').addEventListener('keydown',e=>{if(e.key==='Enter')find();});
+function lineSplit(s){let delimiter=s.includes('\t')?'\t':s.includes(';')?';':',';return s.split(delimiter).map(x=>x.trim().replace(/^"|"$/g,''));}
+function importData(text){let n=0,skipped=0;for(let l of text.replace(/^\uFEFF/,'').split(/\r?\n/)){if(!l.trim())continue;let items=lineSplit(l),idx=items.findIndex(x=>byId.has(x.replace(/\s/g,'').toUpperCase()));if(idx<0){skipped++;continue;}let id=items[idx].replace(/\s/g,'').toUpperCase();let val=items.filter((v,i)=>i!==idx&&v&&!/^(signal|pin|coordinate|net|name)$/i.test(v))[0];if(!val){skipped++;continue;}names.set(id,val);n++;}details();legend();if(hiGroup!=='none')applyHighlight();schedule();$('importmsg').textContent=`${n} labels loaded, ${skipped} lines skipped`;status(`${n} imported names available in the map. Confirm orientation against your source.`);}
+$('import').onclick=()=>importData($('paste').value);$('file').onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>importData(reader.result);reader.readAsText(file);};
+$('export').onclick=()=>{let arr=[['Pin','Signal','Status','Region','Signal basis'],...pins.filter(d=>marks.has(d.id)).map(d=>[d.id,net(d),marks.get(d.id),d.group,basis(d)])];let csv=arr.map(a=>a.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n');let blob=new Blob([csv],{type:'text/csv'}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='lga1851_inspection_marks.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;let k=e.key.toLowerCase();if(k==='q')turn(270);else if(k==='e')turn(90);else if(k==='+')changeZoom(1.4);else if(k==='-')changeZoom(1/1.4);});
+if(window.ResizeObserver)new ResizeObserver(size).observe(view);else window.addEventListener('resize',size);
+size();populateHiGroups();legend();details();status(`${count} drawn contacts; all have source or inferred (?) signal labels; DDR0-3 selectable.`);
+})();</script></body></html>
